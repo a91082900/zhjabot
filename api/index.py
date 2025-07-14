@@ -116,7 +116,8 @@ def handle_sticker(event):
                 )
             )
 
-@line_handler.default()
+# @line_handler.default()
+@line_handler.add(MessageEvent)
 def default_handler(event):
     with ApiClient(configuration) as api_client:
         line_bot_api = MessagingApi(api_client)
