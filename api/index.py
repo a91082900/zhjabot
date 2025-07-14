@@ -33,7 +33,7 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 app = Flask(__name__)
 
 configuration = Configuration(access_token=os.getenv("LINE_ACCESS_TOKEN"))
-handler = WebhookHandler(os.getenv("LINE_CHANNEL_SECRET"))
+line_handler = WebhookHandler(os.getenv("LINE_CHANNEL_SECRET"))
 
 
 @app.route("/callback", methods=['POST'])
@@ -47,7 +47,7 @@ def callback():
 
     # handle webhook body
     try:
-        handler.handle(body, signature)
+        line_handler.handle(body, signature)
     except InvalidSignatureError:
         app.logger.info("Invalid signature. Please check your channel access token/channel secret.")
         abort(400)
@@ -55,7 +55,7 @@ def callback():
     return 'OK'
 
 
-@handler.add(MessageEvent, message=TextMessageContent)
+@line_handler.add(MessageEvent, message=TextMessageContent)
 def handle_message(event):
     with ApiClient(configuration) as api_client:
         line_bot_api = MessagingApi(api_client)
@@ -73,7 +73,7 @@ def handle_message(event):
                 )
             )
 
-@handler.add(MessageEvent, message=ImageMessageContent)
+@line_handler.add(MessageEvent, message=ImageMessageContent)
 def handle_image(event):
     with ApiClient(configuration) as api_client:
         line_bot_blob_api = MessagingApiBlob(api_client)
@@ -96,7 +96,7 @@ def handle_image(event):
                 )
             )
 
-@handler.add(MessageEvent, message=StickerMessageContent)
+@line_handler.add(MessageEvent, message=StickerMessageContent)
 def handle_sticker(event):
     with ApiClient(configuration) as api_client:
         line_bot_api = MessagingApi(api_client)
@@ -116,7 +116,7 @@ def handle_sticker(event):
                 )
             )
 
-@handler.default()
+@line_handler.default()
 def default_handler(event):
     with ApiClient(configuration) as api_client:
         line_bot_api = MessagingApi(api_client)
