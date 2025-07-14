@@ -289,5 +289,5 @@ def identify_language(text: str) -> str:
     except Exception as e:
         return f"Error identifying language: {str(e)}"
 
-if __name__ == "__main__":
-    app.run()
+# if __name__ == "__main__":
+#     app.run()
