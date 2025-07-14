@@ -79,7 +79,7 @@ def handle_image(event):
         line_bot_blob_api = MessagingApiBlob(api_client)
         line_bot_api = MessagingApi(api_client)
         content = line_bot_blob_api.get_message_content(event.message.id)
-        image_path = f"tmp/{event.message.id}.jpg"
+        image_path = f"/tmp/{event.message.id}.jpg"
         with open(image_path, 'wb') as f:
             f.write(content)
 
@@ -212,9 +212,9 @@ def retrieve_sticker(package_id: str, sticker_id: str):
     try:
         response = requests.get(url)
         if response.status_code == 200:
-            with open(f"tmp/sticker_{package_id}_{sticker_id}.png", 'wb') as f:
+            with open(f"/tmp/sticker_{package_id}_{sticker_id}.png", 'wb') as f:
                 f.write(response.content)
-            return f"tmp/sticker_{package_id}_{sticker_id}.png"
+            return f"/tmp/sticker_{package_id}_{sticker_id}.png"
         else:
             return f"Failed to retrieve sticker {package_id}:{sticker_id}."
     except Exception as e:
