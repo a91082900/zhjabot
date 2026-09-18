@@ -60,7 +60,10 @@ def handle_message(event):
     with ApiClient(configuration) as api_client:
         line_bot_api = MessagingApi(api_client)
         print(f"Received message: {event.message.text}")
-        reply_message = generate_response(event.message.text)
+        # reply_message = generate_response(event.message.text)
+        reply_message = f"你說了: {event.message.text}"
+        from time import sleep
+        sleep(5)
         print(f"Replying with: {reply_message}")
         if reply_message:
             line_bot_api.reply_message_with_http_info(
